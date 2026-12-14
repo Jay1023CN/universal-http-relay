@@ -1,17 +1,33 @@
+<div align="center">
+
+<img src="docs/banner.svg" width="100%" alt="Universal HTTP Relay：通用 Node.js/Express HTTP 转发与负载均衡网关">
+
+[![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-7ee0c3?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0b1220)](#快速开始)
+[![Express 4](https://img.shields.io/badge/Express-4-8cc4ff?style=for-the-badge&logo=express&logoColor=white&labelColor=0b1220)](package.json)
+[![版本 2.1.0](https://img.shields.io/badge/版本-2.1.0-f5c06b?style=for-the-badge&labelColor=0b1220)](package.json)
+[![MIT](https://img.shields.io/badge/License-MIT-e6edf7?style=for-the-badge&labelColor=0b1220)](LICENSE)
+
+[快速开始](#快速开始) · [远程热更新](#远程热更新) · [宝塔部署](#宝塔) · [Linux 部署](README-LINUX.md) · [可靠性说明](docs/reliability.md) · [安全边界](#安全边界)
+
+</div>
+
 # Universal HTTP Relay
 
 通用 Node.js/Express HTTP 转发与负载均衡网关，支持多节点健康检查、Web 管理面板、Linux/宝塔部署，以及认证的原子化远程热更新。
 
+```text
+client ──▶ relay（lb-server.js）──┬──▶ node-a
+                                  ├──▶ node-b
+                                  └──▶ node-c
+```
+
 ## 特性
 
-- HTTP 直连、WebSocket 管理和可选的 Agent/FRP 通道
-- 轮询、加权轮询、最少连接、最快响应等节点选择策略
-- 节点健康检查、分组路由、请求日志和实时 WebSocket 面板
-- 5～6 秒初始化接口不会被短暂无响应误判；默认请求最长等待 120 秒
-- 400 自动重试使用可写流缓冲，不会因响应包装器缺少 `on()` 导致空响应
-- 远程更新采用认证、路径校验、暂存、原子提交、备份、重启和 `/healthz` 检查
-- 安装时随机生成管理员密码、Agent Token 和远程部署 Token
-- 远程控制仅提供固定的 `status / health / restart / reload`，不支持任意 Shell 命令
+| | |
+| :-- | :-- |
+| 🔀 **转发与调度** | HTTP 直连、WebSocket 管理和可选的 Agent/FRP 通道<br>轮询、加权轮询、最少连接、最快响应等节点选择策略<br>节点健康检查、分组路由、请求日志和实时 WebSocket 面板 |
+| 🩺 **稳定性** | 5～6 秒初始化接口不会被短暂无响应误判；默认请求最长等待 120 秒<br>400 自动重试使用可写流缓冲，不会因响应包装器缺少 `on()` 导致空响应 |
+| 🔐 **部署与安全** | 远程更新采用认证、路径校验、暂存、原子提交、备份、重启和 `/healthz` 检查<br>安装时随机生成管理员密码、Agent Token 和远程部署 Token<br>远程控制仅提供固定的 `status / health / restart / reload`，不支持任意 Shell 命令 |
 
 ## 快速开始
 
